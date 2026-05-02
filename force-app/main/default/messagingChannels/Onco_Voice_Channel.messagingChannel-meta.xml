@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessagingChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Onco Voice Channel</masterLabel>
+    <messagingChannelType>PstnVoice</messagingChannelType>
+    <sessionHandlerFlow>Route_to_Onco_Voice_Agent</sessionHandlerFlow>
+    <sessionHandlerType>Flow</sessionHandlerType>
+</MessagingChannel>

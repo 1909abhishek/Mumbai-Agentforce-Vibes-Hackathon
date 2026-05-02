@@ -1,0 +1,24 @@
+<template>
+    <div class={claimsgenerateMessageBubbleClassname}>
+        <lightning-formatted-rich-text 
+            value={textContent}>
+        </lightning-formatted-rich-text>
+    </div>
+    <div lwc:if={showCaseForm}>
+        <c-file-upload-link-file  
+            params={params}
+            oncasecomplete={handleCaseClose}>
+        </c-file-upload-link-file> 
+        <!-- <c-insurance-link-file  
+            params={params}
+            oncasecomplete={handleCaseClose}>
+        </c-insurance-link-file>  -->
+    </div>
+    <div lwc:if={strMessage}>
+        <div class={claimsgenerateMessageBubbleClassname}>
+            <lightning-formatted-rich-text 
+                value={strMessage}>
+            </lightning-formatted-rich-text>
+        </div>
+    </div>
+ </template>

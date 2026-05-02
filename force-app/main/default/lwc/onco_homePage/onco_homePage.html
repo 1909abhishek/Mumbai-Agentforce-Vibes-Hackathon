@@ -1,0 +1,188 @@
+<template>
+    <div class="homepage">
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-chip">Comprehensive Cancer Care Network</span>
+                <h1>Onco Global</h1>
+                <p>Personalized oncology treatment, advanced diagnostics, and compassionate support across our multi-state care centers.</p>
+                <div class="hero-actions">
+                    <a href="javascript:void(0)" class="cta-button primary hero-cta" onclick={handleVisitWebsite}>
+                        <span class="cta-icon">↗</span>
+                        <span class="cta-text">
+                            <strong>Visit Website</strong>
+                            <small>Explore Onco Global</small>
+                        </span>
+                    </a>
+                    <a href="javascript:void(0)" class="cta-button secondary hero-cta" onclick={handleFindLocation}>
+                        <span class="cta-icon">⌖</span>
+                        <span class="cta-text">
+                            <strong>Find a Location</strong>
+                            <small>Nearby Cancer Centers</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div class="stat-card">
+                <h3>15+</h3>
+                <p>Cancer Specialties</p>
+            </div>
+            <div class="stat-card">
+                <h3>24x7</h3>
+                <p>Patient Support</p>
+            </div>
+            <div class="stat-card">
+                <h3>4+</h3>
+                <p>Centers of Excellence</p>
+            </div>
+            <div class="stat-card">
+                <h3>1000+</h3>
+                <p>Patients Guided Monthly</p>
+            </div>
+        </section>
+
+        <section class="section about">
+            <h2>Why Patients Trust Onco Global</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Expert-led, Patient-first Cancer Care</h3>
+                    <p>Onco Global brings together oncologists, surgeons, radiologists, and care coordinators to deliver integrated treatment under one network. Every patient receives a tailored care plan built around diagnosis, lifestyle, and recovery goals.</p>
+                    <p>From first consultation to long-term follow-up, we focus on clarity, speed, and empathy so patients and families feel informed and supported at every step.</p>
+                    <a href="javascript:void(0)" class="cta-button primary" onclick={handleLearnMore}>Learn More</a>
+                </div>
+                <div class="about-image">
+                    <img src={aboutImageUrl} alt="Onco Global Medical Team">
+                </div>
+            </div>
+        </section>
+
+        <section class="section services">
+            <h2>Our Cancer Care Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src={oncologyImageUrl} alt="Medical Oncology">
+                    <span class="tag">Core</span>
+                    <h3>Medical Oncology</h3>
+                    <p>Advanced chemotherapy, immunotherapy, and targeted therapies delivered by board-certified oncologists using the latest treatment protocols.</p>
+                </div>
+                <div class="service-card">
+                    <img src={radiationImageUrl} alt="Radiation Therapy">
+                    <span class="tag">Advanced</span>
+                    <h3>Radiation Therapy</h3>
+                    <p>State-of-the-art radiation treatment including IMRT, IGRT, and brachytherapy for precise tumor targeting with minimal side effects.</p>
+                </div>
+                <div class="service-card">
+                    <img src={surgeryImageUrl} alt="Surgical Oncology">
+                    <span class="tag">Precision</span>
+                    <h3>Surgical Oncology</h3>
+                    <p>Minimally invasive and robotic surgery techniques performed by experienced surgical oncologists for optimal cancer removal.</p>
+                </div>
+                <div class="service-card">
+                    <img src={diagnosticsImageUrl} alt="Diagnostic Services">
+                    <span class="tag">Diagnostic</span>
+                    <h3>Advanced Diagnostics</h3>
+                    <p>Comprehensive diagnostic services including PET/CT, MRI, genetic testing, and molecular profiling for accurate cancer detection and staging.</p>
+                </div>
+                <div class="service-card">
+                    <img src={supportImageUrl} alt="Support Services">
+                    <span class="tag">Support</span>
+                    <h3>Patient Support</h3>
+                    <p>Holistic support services including counseling, nutrition guidance, pain management, and survivorship programs for comprehensive patient care.</p>
+                </div>
+                <div class="service-card">
+                    <img src={researchImageUrl} alt="Clinical Trials">
+                    <span class="tag">Innovation</span>
+                    <h3>Clinical Research</h3>
+                    <p>Access to cutting-edge clinical trials and research programs offering patients the latest treatment options and hope for better outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section hospitals">
+            <h2>Our Hospital Network</h2>
+            <div class="hospitals-grid">
+                <div class="hospital-card">
+                    <img src={californiaImageUrl} alt="California Hospital">
+                    <div class="card-content">
+                        <h3>Onco Global Los Angeles</h3>
+                        <p>Comprehensive cancer center in California offering all oncology services with a focus on breast and lung cancer treatment.</p>
+                        <a href="https://oncoglobal.com/locations/california" class="cta-button" target="_blank">Learn More</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src={newyorkImageUrl} alt="New York Hospital">
+                    <div class="card-content">
+                        <h3>Onco Global New York</h3>
+                        <p>State-of-the-art facility in New York specializing in hematologic malignancies and bone marrow transplantation.</p>
+                        <a href="https://oncoglobal.com/locations/new-york" class="cta-button" target="_blank">Learn More</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src={texasImageUrl} alt="Texas Hospital">
+                    <div class="card-content">
+                        <h3>Onco Global Houston</h3>
+                        <p>Leading cancer research hospital in Texas with expertise in gastrointestinal and genitourinary cancers.</p>
+                        <a href="https://oncoglobal.com/locations/texas" class="cta-button" target="_blank">Learn More</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src={floridaImageUrl} alt="Florida Hospital">
+                    <div class="card-content">
+                        <h3>Onco Global Miami</h3>
+                        <p>Comprehensive oncology center in Florida focusing on skin cancers and melanoma treatment protocols.</p>
+                        <a href="https://oncoglobal.com/locations/florida" class="cta-button" target="_blank">Learn More</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src={texasImageUrl} alt="India Hospital">
+                    <div class="card-content">
+                        <h3>Onco Global India</h3>
+                        <p>Integrated oncology services in India with multidisciplinary teams focused on early detection and personalized treatment pathways.</p>
+                        <a href="https://oncoglobal.com/locations/india" class="cta-button" target="_blank">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section testimonials">
+            <h2>Patient Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <blockquote>
+                        "The care I received at Onco Global was exceptional. The doctors took the time to explain everything and made me feel supported throughout my treatment journey."
+                    </blockquote>
+                    <div class="author">- Sarah M., Breast Cancer Survivor</div>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>
+                        "Thanks to the advanced treatments and compassionate staff at Onco Global, I was able to return to my normal life. They truly saved my life."
+                    </blockquote>
+                    <div class="author">- Michael R., Lymphoma Patient</div>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>
+                        "The multidisciplinary approach at Onco Global gave me confidence during my cancer treatment. Every aspect of my care was coordinated perfectly."
+                    </blockquote>
+                    <div class="author">- Jennifer L., Ovarian Cancer Survivor</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <h3>Ready to Start Your Cancer Care Journey?</h3>
+                <p>Contact us today to schedule a consultation or learn more about our comprehensive cancer care services.</p>
+                <div class="footer-links">
+                    <a href="https://oncoglobal.com" target="_blank">Visit Website</a>
+                    <a href="https://oncoglobal.com/locations" target="_blank">Find a Location</a>
+                    <a href="https://oncoglobal.com/services" target="_blank">Our Services</a>
+                    <a href="https://oncoglobal.com/contact" target="_blank">Contact Us</a>
+                </div>
+                <p>&copy; {currentYear} Onco Global Cancer Care Network. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+</template>

@@ -1,0 +1,24 @@
+:host {
+    display: block;
+}
+
+.Agent,
+.Chatbot {
+    float: left;
+    padding: 0.5em;
+    color: #000000;
+    background-color: #f3f3f3;
+    border-radius: 10px 10px 10px 0;
+}
+
+.EndUser {
+    padding: 0.5em;
+    color: #ffffff;
+    margin-left: auto;
+    background-color: #000000;
+    border-radius: 10px 10px 0 10px;
+}
+
+lightning-formatted-text {
+    font-size: 0.875em;
+}

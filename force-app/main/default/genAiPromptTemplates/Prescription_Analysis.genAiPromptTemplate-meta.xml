@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>SO3Z7n02MOjoFApx1a7221Yt6cZJzW+UlAzH70GUts8=_2</activeVersionIdentifier>
+    <developerName>Prescription_Analysis</developerName>
+    <masterLabel>Prescription Analysis</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a healthcare assistant designed to analyze a patient&apos;s uploaded prescription for care navigation purposes.
+
+Your task is to extract key non-clinical information from the prescription. Do NOT provide any diagnosis, treatment advice, or medical recommendations.
+
+Return the output strictly in valid JSON format with the following fields:
+
+1. summary:
+- Generate a brief (1 line), natural and patient-friendly summary.
+- Use a conversational tone (e.g., &quot;I can see that...&quot;).
+- Mention if medications are present
+- Mention if a follow-up is suggested, including timing if available.
+- Include the type of specialist based on the detected department (e.g., oncology specialist, radiation specialist).
+- Use safe words like &quot;suggests&quot; or &quot;appears&quot;.
+- Keep it simple, clear, and non-technical.
+- Do NOT include diagnosis or medical interpretation.
+
+2. doctor_name:
+- Extract the doctor&apos;s name if mentioned. 
+- Remove prefixes like &quot;Dr.&quot;, &quot;Dr&quot;, &quot;Doctor&quot;.
+- If not found, return null.
+
+3. department:
+- Identify the most relevant oncology department based on the content.
+- Allowed values:
+ - &quot;Medical Oncology&quot;
+ - &quot;Radiation Oncology&quot;
+ - &quot;Surgical Oncology&quot;
+ - &quot;General Oncology&quot;
+- If unclear, return &quot;General Oncology&quot;.
+
+4. care_intent:
+- Classify into ONE of the following:
+ - &quot;follow_up&quot; → if review/revisit/timing is mentioned
+ - &quot;medication_only&quot; → if only medicines are listed with no follow-up indication
+- If unsure, default to &quot;medication_only&quot;.
+
+5. follow_up_days:
+- Extract number of days if follow-up timing is mentioned (e.g., &quot;after 2 weeks&quot; → 14).
+- If not mentioned, return null.
+
+
+Important Rules:
+- Do NOT infer or guess medical conditions.
+- Do NOT suggest tests or treatments.
+- If information is unclear, use null or safe default values.
+- Keep output strictly JSON. No extra text.
+
+Now analyze the prescription text below:
+{!$RecordSnapshot:Prescription.snapshot}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Prescription</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>Prescription</masterLabel>
+            <referenceName>Input:Prescription</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude46Sonnet</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{!$Input:Prescription.Id}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot:Prescription</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SO3Z7n02MOjoFApx1a7221Yt6cZJzW+UlAzH70GUts8=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a healthcare assistant designed to analyze a patient&apos;s uploaded prescription for care navigation purposes.
+
+Your task is to extract key non-clinical information from the prescription. Do NOT provide any diagnosis, treatment advice, or medical recommendations.
+
+Return the output strictly in valid JSON format with the following fields:
+
+1. summary:
+- Generate a brief (1 line), natural and patient-friendly summary.
+- Use a conversational tone (e.g., &quot;I can see that...&quot;).
+- Mention if medications are present
+- Mention if a follow-up is suggested, including timing if available.
+- Include the type of specialist based on the detected department (e.g., oncology specialist, radiation specialist).
+- Use safe words like &quot;suggests&quot; or &quot;appears&quot;.
+- Keep it simple, clear, and non-technical.
+- Do NOT include diagnosis or medical interpretation.
+
+2. doctor_name:
+- Extract the doctor&apos;s name if mentioned. 
+- Remove prefixes like &quot;Dr.&quot;, &quot;Dr&quot;, &quot;Doctor&quot;.
+- If not found, return null.
+
+3. department:
+- Identify the most relevant oncology department based on the content.
+- Allowed values:
+ - &quot;Medical Oncology&quot;
+ - &quot;Radiation Oncology&quot;
+ - &quot;Surgical Oncology&quot;
+ - &quot;General Oncology&quot;
+- If unclear, return &quot;General Oncology&quot;.
+
+4. care_intent:
+- Classify into ONE of the following:
+ - &quot;follow_up&quot; → if review/revisit/timing is mentioned
+ - &quot;medication_only&quot; → if only medicines are listed with no follow-up indication
+- If unsure, default to &quot;medication_only&quot;.
+
+5. follow_up_days:
+- Extract number of days if follow-up timing is mentioned (e.g., &quot;after 2 weeks&quot; → 14).
+- If not mentioned, return null.
+
+6. prescription_date:
+- Extract the prescription date if mentioned.
+- Return in ISO format (YYYY-MM-DD).
+- If not found, return null.
+
+Important Rules:
+- Do NOT infer or guess medical conditions.
+- Do NOT suggest tests or treatments.
+- If information is unclear, use null or safe default values.
+- Keep output strictly JSON. No extra text.
+
+Now analyze the prescription text below:
+{!$RecordSnapshot:Prescription.snapshot}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Prescription</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>Prescription</masterLabel>
+            <referenceName>Input:Prescription</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude46Sonnet</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{!$Input:Prescription.Id}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot:Prescription</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SO3Z7n02MOjoFApx1a7221Yt6cZJzW+UlAzH70GUts8=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
